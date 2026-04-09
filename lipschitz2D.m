@@ -10,13 +10,13 @@ function M = lipschitz2D(f,xb)
     for i = 1:size(Y1,1)
         for j = 1:size(Y1,2)
             x1 = z1(i,j); x2 = z2(i,j);
-            Y(i,j) = norm(subs(Ja),inf);
-            Y1(i,j) = norm(subs(Ja(1,:)),inf);
-            Y2(i,j) = norm(subs(Ja(2,:)),inf);
+            Jval = double(subs(Ja));
+            Y(i,j)  = norm(Jval, inf);
+            Y1(i,j) = norm(Jval(1,:), 1);
+            Y2(i,j) = norm(Jval(2,:), 1);
         end
     end
-    max(max(Y))
-    M = [max(max(Y1));max(max(Y2))];
+    M = [max(max(Y1)); max(max(Y2))];
     
 end
 
